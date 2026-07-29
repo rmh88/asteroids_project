@@ -1,3 +1,5 @@
+from abc import update_abstractmethods
+
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 import pygame
@@ -18,6 +20,10 @@ def main():
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     player = Player(x, y)
 
     while True:
@@ -28,8 +34,9 @@ def main():
         dt = clock.tick(60) / 1000
         print(dt)
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        updatable.update(dt)
+        for object in drawable:
+            object.draw(screen)
         pygame.display.flip()
 
 
